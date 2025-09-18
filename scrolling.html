@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parallax Adventures - Explore the Unknown</title>
+    <link rel="stylesheet" href="scrolling.css">
+</head>
+<body>
+    <nav class="nav">
+        <a href="#hero">Home</a>
+        <a href="#mountains">Mountains</a>
+        <a href="#ocean">Ocean</a>
+        <a href="#forest">Forest</a>
+        <a href="#space">Space</a>
+    </nav>
+
+    <div class="parallax-container" id="scrollContainer">
+        <!-- Hero Section -->
+        <section id="hero" class="parallax-section hero">
+            <div class="parallax-back"></div>
+            <div class="parallax-front hero-content">
+                <h1>Parallax Adventures</h1>
+                <p>Embark on a journey through dimensions</p>
+                <a href="#mountains" class="cta-button">Begin Exploration</a>
+                
+                <div class="floating-element" style="top: 20%; left: 10%; width: 30px; height: 30px; background: rgba(255,255,255,0.3); border-radius: 50%;"></div>
+                <div class="floating-element" style="top: 60%; right: 15%; width: 20px; height: 20px; background: rgba(255,255,255,0.2); border-radius: 50%;"></div>
+                <div class="floating-element" style="top: 40%; left: 80%; width: 25px; height: 25px; background: rgba(255,255,255,0.25); border-radius: 50%;"></div>
+            </div>
+            
+            <div class="scroll-indicator">
+                <div style="font-size: 1.2rem;">↓</div>
+                <div style="font-size: 0.8rem; margin-top: 5px;">Scroll to explore</div>
+            </div>
+        </section>
+
+        <!-- Mountains Section -->
+        <section id="mountains" class="parallax-section mountains">
+            <div class="mountain-layer mountain-back"></div>
+            <div class="mountain-layer mountain-front"></div>
+            <div class="parallax-front mountains-content">
+                <h2>Majestic Peaks</h2>
+                <p>Rise above the clouds and touch the sky. These ancient mountains have witnessed millennia pass, standing as silent guardians of time and space.</p>
+            </div>
+        </section>
+
+        <!-- Ocean Section -->
+        <section id="ocean" class="parallax-section ocean">
+            <div class="waves"></div>
+            <div class="parallax-front ocean-content">
+                <h2>Endless Horizons</h2>
+                <p>Dive into the depths of possibility. The ocean's rhythm speaks of infinite mysteries waiting to be discovered beneath its surface.</p>
+            </div>
+        </section>
+
+        <!-- Forest Section -->
+        <section id="forest" class="parallax-section forest">
+            <div class="trees"></div>
+            <div class="parallax-front forest-content">
+                <h2>Ancient Wisdom</h2>
+                <p>Walk among giants that have grown for centuries. Each tree tells a story of resilience, growth, and the eternal cycle of life.</p>
+            </div>
+        </section>
+
+        <!-- Space Section -->
+        <section id="space" class="parallax-section space">
+            <div class="stars"></div>
+            <div class="parallax-front space-content">
+                <h2>Cosmic Wonder</h2>
+                <p>Gaze into the infinite expanse where dreams are born. Among these stars lie the answers to questions we've yet to ask.</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="scrolling.js"></script>
+</body>
+</html>
