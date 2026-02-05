@@ -1,4 +1,28 @@
+/* ==============================
+   ROOT VARIABLES (Reusable)
+============================== */
+:root {
+    --primary-font: 'Arial', sans-serif;
+    --text-color: #ffffff;
+    --dark-bg: #0a0a0a;
 
+    --hero-gradient: linear-gradient(45deg, #667eea, #764ba2);
+    --mountain-gradient: linear-gradient(to bottom, #2c3e50, #3498db);
+    --ocean-gradient: linear-gradient(to bottom, #74b9ff, #0984e3);
+    --forest-gradient: linear-gradient(to bottom, #27ae60, #2ecc71);
+    --space-gradient: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+
+    --btn-gradient: linear-gradient(45deg, #ff6b6b, #ee5a24);
+
+    --shadow-light: 0 10px 30px rgba(255, 107, 107, 0.3);
+    --shadow-hover: 0 15px 40px rgba(255, 107, 107, 0.4);
+
+    --section-title-size: 3rem;
+}
+
+/* ==============================
+   GLOBAL RESET
+============================== */
 * {
     margin: 0;
     padding: 0;
@@ -6,17 +30,22 @@
 }
 
 body {
-    font-family: 'Arial', sans-serif;
+    font-family: var(--primary-font);
     overflow-x: hidden;
-    background: #0a0a0a;
-    color: white;
+    background: var(--dark-bg);
+    color: var(--text-color);
 }
+
+/* ==============================
+   PARALLAX BASE STYLES
+============================== */
 
 .parallax-container {
     height: 100vh;
     overflow-y: auto;
     overflow-x: hidden;
     perspective: 1px;
+    scroll-behavior: smooth;
 }
 
 .parallax-section {
@@ -28,21 +57,19 @@ body {
     transform-style: preserve-3d;
 }
 
-.parallax-back {
+/* Shared Parallax Layers */
+.parallax-back,
+.parallax-mid,
+.parallax-front {
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    inset: 0;
+}
+
+.parallax-back {
     transform: translateZ(-1px) scale(2);
 }
 
 .parallax-mid {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
     transform: translateZ(-0.5px) scale(1.5);
 }
 
@@ -52,25 +79,18 @@ body {
     transform: translateZ(0);
 }
 
-/* Hero Section */
-.hero {
-    background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
-    position: relative;
-}
+/* ==============================
+   HERO SECTION
+============================== */
 
-.hero::before {
-    content: '';
-    position: absolute;
-    width: 200%;
-    height: 200%;
-    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="stars" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="%23ffffff" opacity="0.3"/></pattern></defs><rect width="100" height="100" fill="url(%23stars)"/></svg>');
-    animation: float 20s infinite linear;
+.hero {
+    background: var(--hero-gradient);
+    position: relative;
 }
 
 .hero-content {
     text-align: center;
     z-index: 10;
-    position: relative;
 }
 
 .hero h1 {
@@ -87,215 +107,95 @@ body {
     animation: fadeInUp 1s ease-out 0.3s both;
 }
 
+/* ==============================
+   CTA BUTTON
+============================== */
+
 .cta-button {
     display: inline-block;
     padding: 15px 30px;
-    background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+    background: var(--btn-gradient);
     color: white;
     text-decoration: none;
     border-radius: 50px;
     font-weight: bold;
     font-size: 1.1rem;
     transition: all 0.3s ease;
-    box-shadow: 0 10px 30px rgba(255,107,107,0.3);
+    box-shadow: var(--shadow-light);
     animation: fadeInUp 1s ease-out 0.6s both;
 }
 
 .cta-button:hover {
     transform: translateY(-3px);
-    box-shadow: 0 15px 40px rgba(255,107,107,0.4);
+    box-shadow: var(--shadow-hover);
 }
 
-/* Mountains Section */
+/* ==============================
+   COMMON SECTION STYLE
+============================== */
+
+.section-content {
+    z-index: 10;
+    text-align: center;
+    color: white;
+    padding: 20px;
+}
+
+.section-content h2 {
+    font-size: var(--section-title-size);
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+}
+
+.section-content p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* ==============================
+   SPECIFIC SECTIONS
+============================== */
+
 .mountains {
-    background: linear-gradient(to bottom, #2c3e50, #3498db);
+    background: var(--mountain-gradient);
 }
 
-.mountain-layer {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    height: 60%;
-}
-
-.mountain-back {
-    background: linear-gradient(to top, #34495e, #2c3e50);
-    clip-path: polygon(0 100%, 20% 60%, 40% 70%, 60% 40%, 80% 50%, 100% 30%, 100% 100%);
-    transform: translateZ(-1px) scale(2);
-}
-
-.mountain-front {
-    background: linear-gradient(to top, #2c3e50, #34495e);
-    clip-path: polygon(0 100%, 15% 80%, 35% 60%, 50% 90%, 70% 50%, 85% 70%, 100% 60%, 100% 100%);
-    transform: translateZ(-0.3px) scale(1.3);
-}
-
-.mountains-content {
-    z-index: 10;
-    text-align: center;
-    color: white;
-}
-
-.mountains h2 {
-    font-size: 3rem;
-    margin-bottom: 1rem;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
-}
-
-.mountains p {
-    font-size: 1.2rem;
-    max-width: 600px;
-    margin: 0 auto;
-    line-height: 1.6;
-}
-
-/* Ocean Section */
 .ocean {
-    background: linear-gradient(to bottom, #74b9ff, #0984e3);
-    position: relative;
+    background: var(--ocean-gradient);
 }
 
-.waves {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    height: 40%;
-    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z" fill="%23ffffff" fill-opacity="0.1"/></svg>') repeat-x;
-    animation: wave 15s infinite linear;
-    transform: translateZ(-0.2px) scale(1.2);
-}
-
-.ocean-content {
-    z-index: 10;
-    text-align: center;
-    color: white;
-}
-
-.ocean h2 {
-    font-size: 3rem;
-    margin-bottom: 1rem;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-}
-
-.ocean p {
-    font-size: 1.2rem;
-    max-width: 600px;
-    margin: 0 auto;
-    line-height: 1.6;
-}
-
-/* Forest Section */
 .forest {
-    background: linear-gradient(to bottom, #27ae60, #2ecc71);
-    position: relative;
+    background: var(--forest-gradient);
 }
 
-.trees {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    height: 70%;
-    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="50,10 30,80 70,80" fill="%23186A3B" opacity="0.8"/><polygon points="50,20 35,70 65,70" fill="%231E7E34" opacity="0.6"/></svg>') repeat-x;
-    background-size: 80px 100%;
-    transform: translateZ(-0.4px) scale(1.4);
-}
-
-.forest-content {
-    z-index: 10;
-    text-align: center;
-    color: white;
-}
-
-.forest h2 {
-    font-size: 3rem;
-    margin-bottom: 1rem;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
-}
-
-.forest p {
-    font-size: 1.2rem;
-    max-width: 600px;
-    margin: 0 auto;
-    line-height: 1.6;
-}
-
-/* Space Section */
 .space {
-    background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
-    position: relative;
+    background: var(--space-gradient);
 }
 
-.stars {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="50" cy="50" r="1" fill="white"/><circle cx="150" cy="30" r="0.5" fill="white"/><circle cx="30" cy="120" r="1.5" fill="white"/><circle cx="170" cy="80" r="0.8" fill="white"/><circle cx="80" cy="170" r="1.2" fill="white"/><circle cx="120" cy="20" r="0.6" fill="white"/><circle cx="20" cy="180" r="1" fill="white"/><circle cx="180" cy="150" r="0.7" fill="white"/></svg>') repeat;
-    animation: twinkle 10s infinite;
-    transform: translateZ(-0.8px) scale(1.8);
-}
+/* ==============================
+   FLOATING ELEMENTS
+============================== */
 
-.space-content {
-    z-index: 10;
-    text-align: center;
-    color: white;
-}
-
-.space h2 {
-    font-size: 3rem;
-    margin-bottom: 1rem;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
-}
-
-.space p {
-    font-size: 1.2rem;
-    max-width: 600px;
-    margin: 0 auto;
-    line-height: 1.6;
-}
-
-/* Floating elements */
 .floating-element {
     position: absolute;
     opacity: 0.7;
     animation: floatUpDown 6s ease-in-out infinite;
 }
 
-.floating-element:nth-child(2) { animation-delay: 1s; }
-.floating-element:nth-child(3) { animation-delay: 2s; }
-
-/* Animations */
-@keyframes float {
-    0% { transform: translateX(-100px); }
-    100% { transform: translateX(-300px); }
+.floating-element:nth-child(2) {
+    animation-delay: 1s;
 }
 
-@keyframes wave {
-    0% { background-position-x: 0; }
-    100% { background-position-x: 1200px; }
+.floating-element:nth-child(3) {
+    animation-delay: 2s;
 }
 
-@keyframes twinkle {
-    0%, 100% { opacity: 0.7; }
-    50% { opacity: 1; }
-}
+/* ==============================
+   NAVIGATION
+============================== */
 
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(50px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes floatUpDown {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-20px); }
-}
-
-/* Navigation */
 .nav {
     position: fixed;
     top: 20px;
@@ -323,28 +223,64 @@ body {
     transform: translateY(-2px);
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-    .hero h1 { font-size: 2.5rem; }
-    .hero p { font-size: 1.2rem; }
-    .mountains h2, .ocean h2, .forest h2, .space h2 { font-size: 2rem; }
-    .nav { position: relative; top: 0; right: 0; margin: 20px; }
+/* ==============================
+   ANIMATIONS (Optimized)
+============================== */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-/* Scroll indicator */
+@keyframes floatUpDown {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-10px); }
+}
+
+/* ==============================
+   SCROLL INDICATOR
+============================== */
+
 .scroll-indicator {
     position: fixed;
     bottom: 30px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 1000;
-    color: white;
-    text-align: center;
     animation: bounce 2s infinite;
 }
 
-@keyframes bounce {
-    0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
-    40% { transform: translateX(-50%) translateY(-10px); }
-    60% { transform: translateX(-50%) translateY(-5px); }
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 768px) {
+
+    :root {
+        --section-title-size: 2rem;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero p {
+        font-size: 1.2rem;
+    }
+
+    .nav {
+        position: relative;
+        margin: 20px;
+    }
 }
